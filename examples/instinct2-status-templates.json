@@ -1,0 +1,5 @@
+{
+  "Buzz": "{% set v = states('sensor.garage_volkswagen_002465_niveau_de_batterie') %}{{ (v | float | round(0) | int | string) ~ '%' if is_number(v) else '?' }}",
+  "Eclairages": "{% set e = ['light.bd_led_entree','light.bd_led_jardin'] %}{% set s = expand(e) | map(attribute='state') | list %}{{ (s | select('eq','on') | list | count | string) ~ '/2' if s | count == 2 and s | reject('in',['on','off']) | list | count == 0 else '?' }}",
+  "Alarme": "{% set e = ['switch.alarme_entree_garmin','switch.alarme_exterieur_garmin','switch.alarme_garage_garmin'] %}{% set s = expand(e) | map(attribute='state') | list %}{% set n = s | select('eq','on') | list | count %}{{ '?' if s | count != 3 or s | reject('in',['on','off']) | list | count > 0 else 'OFF' if n == 0 else 'ON' if n == 3 else 'PART' }}"
+}

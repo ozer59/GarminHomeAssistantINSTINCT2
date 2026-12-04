@@ -50,7 +50,7 @@ class HomeAssistantGroupMenuItem extends HomeAssistantMenuItem {
         if (template != null && self has :setIcon && mMenu has :setIcon) {
             mStatusIcon = new GroupStatusIcon();
             setIcon(mStatusIcon);
-            mMenu.setIcon(mStatusIcon);
+            mMenu.useGroupStatusIcon(mStatusIcon);
         }
     }
 

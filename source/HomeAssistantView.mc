@@ -189,6 +189,19 @@ class HomeAssistantView extends WatchUi.Menu2 {
         }
     }
 
+    // Group status takes precedence over the normal item icons in a submenu.
+    function useGroupStatusIcon(icon as WatchUi.Drawable) as Void {
+        if (self has :setIcon) {
+            setIcon(icon);
+            for (var i = 0; i < mItems.size(); i++) {
+                var item = mItems[i] as WatchUi.MenuItem;
+                if (item has :setIcon) {
+                    item.setIcon(null);
+                }
+            }
+        }
+    }
+
     //! Return a list of items that need to be updated within this menu structure.
     //!
     //! MN. Lang.Array.addAll() fails structural type checking without including "Null" in the return type
